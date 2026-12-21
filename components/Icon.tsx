@@ -16,6 +16,11 @@ const PATHS = {
   camera: (<><path d="M4 8h4l1.5-2h5L16 8h4v11H4z" /><circle cx="12" cy="13" r="3.5" /></>),
   leaf: <path d="M6 18C4 12 9 5 18 4c1 9-5 15-12 14zM6 18l7-8" />,
   gift: <path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0" />,
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  share: <path d="M12 15V4M8 8l4-4 4 4M5 12v7h14v-7" />,
+  filter: <path d="M4 6h16M7 12h10M10 18h4" />,
+  flag: <path d="M5 21V4h13l-3 5 3 5H5" />,
+  send: <path d="M4 12l16-8-6 16-3-7z" />,
 } as const;
 
 export type IconName = keyof typeof PATHS;

@@ -1,49 +1,31 @@
 /** 사진이 없을 때 쓰는 물건 그림 */
-const SHADOW = (rx: number, cy = 166) => <ellipse cx="100" cy={cy} rx={rx} ry="7" fill="#000" opacity=".13" />;
+const ART: Record<string, string> = {
+ "chair": "<ellipse cx=\"100\" cy=\"166\" rx=\"52\" ry=\"7\" fill=\"#000\" opacity=\".13\"/><path d=\"M82 108L70 164M118 108l12 56\" stroke=\"#B98F58\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M76 108L60 164M124 108l16 56\" stroke=\"#D2A970\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M68 140h64\" stroke=\"#D2A970\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"74\" y=\"48\" width=\"52\" height=\"54\" rx=\"12\" fill=\"#FBF8F2\"/><path d=\"M112 48h2a12 12 0 0 1 12 12v42h-14z\" fill=\"#E9E3D6\"/><rect x=\"68\" y=\"96\" width=\"64\" height=\"16\" rx=\"7\" fill=\"#F3EEE4\"/><rect x=\"58\" y=\"82\" width=\"84\" height=\"11\" rx=\"5\" fill=\"#fff\"/><rect x=\"58\" y=\"89\" width=\"84\" height=\"4\" rx=\"2\" fill=\"#DCD5C6\"/>",
+ "mug": "<ellipse cx=\"100\" cy=\"162\" rx=\"60\" ry=\"7\" fill=\"#000\" opacity=\".13\"/><rect x=\"104\" y=\"84\" width=\"46\" height=\"64\" rx=\"8\" fill=\"#7FB09B\"/><path d=\"M150 98h6a10 10 0 0 1 0 22h-6\" stroke=\"#7FB09B\" stroke-width=\"7\" fill=\"none\"/><rect x=\"52\" y=\"78\" width=\"60\" height=\"78\" rx=\"9\" fill=\"#FBF8F2\"/><path d=\"M96 78h7a9 9 0 0 1 9 9v60a9 9 0 0 1-9 9h-7z\" fill=\"#E6E0D3\"/><path d=\"M52 104h-6a12 12 0 0 0 0 28h6\" stroke=\"#FBF8F2\" stroke-width=\"8\" fill=\"none\"/><ellipse cx=\"82\" cy=\"80\" rx=\"29\" ry=\"6\" fill=\"#CFC7B8\"/><ellipse cx=\"82\" cy=\"81\" rx=\"24\" ry=\"4\" fill=\"#7A5638\"/>",
+ "monitor": "<ellipse cx=\"100\" cy=\"162\" rx=\"56\" ry=\"7\" fill=\"#000\" opacity=\".13\"/><rect x=\"34\" y=\"46\" width=\"132\" height=\"86\" rx=\"7\" fill=\"#22262E\"/><rect x=\"40\" y=\"52\" width=\"120\" height=\"74\" rx=\"3\" fill=\"#5B86C5\"/><path d=\"M40 100l34-26 28 20 22-14 36 30v16H40z\" fill=\"#3E67A6\"/><circle cx=\"136\" cy=\"70\" r=\"8\" fill=\"#F6D98B\"/><rect x=\"92\" y=\"132\" width=\"16\" height=\"20\" fill=\"#AEB3BC\"/><rect x=\"70\" y=\"150\" width=\"60\" height=\"8\" rx=\"4\" fill=\"#8E949F\"/>",
+ "book": "<ellipse cx=\"100\" cy=\"164\" rx=\"64\" ry=\"7\" fill=\"#000\" opacity=\".13\"/><rect x=\"46\" y=\"140\" width=\"108\" height=\"20\" rx=\"3\" fill=\"#D8574F\"/><rect x=\"142\" y=\"143\" width=\"12\" height=\"14\" fill=\"#FBF6EA\"/><rect x=\"54\" y=\"120\" width=\"96\" height=\"20\" rx=\"3\" fill=\"#F0BE47\"/><rect x=\"138\" y=\"123\" width=\"12\" height=\"14\" fill=\"#FBF6EA\"/><rect x=\"44\" y=\"100\" width=\"100\" height=\"20\" rx=\"3\" fill=\"#4D8DC4\"/><rect x=\"132\" y=\"103\" width=\"12\" height=\"14\" fill=\"#FBF6EA\"/><rect x=\"58\" y=\"80\" width=\"88\" height=\"20\" rx=\"3\" fill=\"#63AE86\"/><rect x=\"134\" y=\"83\" width=\"12\" height=\"14\" fill=\"#FBF6EA\"/><rect x=\"66\" y=\"62\" width=\"70\" height=\"18\" rx=\"3\" fill=\"#8D6FC2\"/><rect x=\"124\" y=\"65\" width=\"12\" height=\"12\" fill=\"#FBF6EA\"/>",
+ "air": "<ellipse cx=\"100\" cy=\"170\" rx=\"46\" ry=\"7\" fill=\"#000\" opacity=\".13\"/><rect x=\"64\" y=\"38\" width=\"72\" height=\"130\" rx=\"16\" fill=\"#FAFAF7\"/><path d=\"M118 38h2a16 16 0 0 1 16 16v98a16 16 0 0 1-16 16h-2z\" fill=\"#E4E4DE\"/><rect x=\"78\" y=\"48\" width=\"44\" height=\"6\" rx=\"3\" fill=\"#C9C9C2\"/><circle cx=\"100\" cy=\"82\" r=\"10\" fill=\"none\" stroke=\"#6CC5A1\" stroke-width=\"4\"/><path d=\"M78 122h44M78 132h44M78 142h44M78 152h44\" stroke=\"#D3D3CC\" stroke-width=\"4\" stroke-linecap=\"round\"/>",
+ "lamp": "<ellipse cx=\"100\" cy=\"168\" rx=\"40\" ry=\"7\" fill=\"#000\" opacity=\".13\"/><ellipse cx=\"100\" cy=\"160\" rx=\"26\" ry=\"7\" fill=\"#2F343D\"/><path d=\"M100 160V96\" stroke=\"#2F343D\" stroke-width=\"6\"/><path d=\"M70 100h60l-12-52H82z\" fill=\"#F4C766\"/><path d=\"M118 48l12 52h-14l-8-52z\" fill=\"#E2B04C\"/>",
+ "bag": "<ellipse cx=\"100\" cy=\"170\" rx=\"48\" ry=\"7\" fill=\"#000\" opacity=\".13\"/><path d=\"M82 70c0-30 36-30 36 0\" stroke=\"#3F5F92\" stroke-width=\"8\" fill=\"none\"/><rect x=\"60\" y=\"64\" width=\"80\" height=\"102\" rx=\"18\" fill=\"#5880BD\"/><path d=\"M122 64a18 18 0 0 1 18 18v66a18 18 0 0 1-18 18z\" fill=\"#4A70AB\"/><rect x=\"72\" y=\"110\" width=\"56\" height=\"40\" rx=\"10\" fill=\"#466BA6\"/><rect x=\"92\" y=\"119\" width=\"16\" height=\"5\" rx=\"2.5\" fill=\"#C9D7EE\"/>",
+ "plant": "<ellipse cx=\"100\" cy=\"170\" rx=\"40\" ry=\"7\" fill=\"#000\" opacity=\".13\"/><path d=\"M76 120h48l-6 46H82z\" fill=\"#C8744F\"/><rect x=\"72\" y=\"112\" width=\"56\" height=\"12\" rx=\"3\" fill=\"#D98A63\"/><path d=\"M100 112C100 80 70 70 62 44c26 4 40 24 38 68z\" fill=\"#4F9A6B\"/><path d=\"M100 112c0-36 28-44 40-66-28 2-44 26-40 66z\" fill=\"#6DB488\"/><path d=\"M100 112c-4-30-2-50 2-74 10 22 8 48-2 74z\" fill=\"#3E8459\"/>",
+ "keyboard": "<ellipse cx=\"100\" cy=\"152\" rx=\"70\" ry=\"7\" fill=\"#000\" opacity=\".13\"/><rect x=\"28\" y=\"88\" width=\"144\" height=\"56\" rx=\"8\" fill=\"#2B2F38\"/><rect x=\"36\" y=\"96\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"49\" y=\"96\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"62\" y=\"96\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"75\" y=\"96\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"88\" y=\"96\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"101\" y=\"96\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"114\" y=\"96\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"127\" y=\"96\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"140\" y=\"96\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"153\" y=\"96\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"36\" y=\"108\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"49\" y=\"108\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"62\" y=\"108\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"75\" y=\"108\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"88\" y=\"108\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"101\" y=\"108\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"114\" y=\"108\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"127\" y=\"108\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"140\" y=\"108\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"153\" y=\"108\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"36\" y=\"120\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"49\" y=\"120\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"62\" y=\"120\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"75\" y=\"120\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"88\" y=\"120\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"101\" y=\"120\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"114\" y=\"120\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"127\" y=\"120\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"140\" y=\"120\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"153\" y=\"120\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"62\" y=\"132\" width=\"76\" height=\"8\" rx=\"2\" fill=\"#E8E8E4\"/><rect x=\"36\" y=\"96\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#E0574F\"/>",
+ "kettle": "<ellipse cx=\"100\" cy=\"168\" rx=\"50\" ry=\"7\" fill=\"#000\" opacity=\".13\"/><path d=\"M64 80h72l8 84H56z\" fill=\"#D9DCE1\"/><path d=\"M118 80h18l8 84h-18z\" fill=\"#BFC4CC\"/><rect x=\"60\" y=\"70\" width=\"80\" height=\"12\" rx=\"6\" fill=\"#2F343D\"/><circle cx=\"100\" cy=\"64\" r=\"6\" fill=\"#2F343D\"/><path d=\"M144 96h10a14 14 0 0 1 0 44h-8\" stroke=\"#2F343D\" stroke-width=\"8\" fill=\"none\"/><path d=\"M58 96l-18-8v14z\" fill=\"#D9DCE1\"/><circle cx=\"100\" cy=\"150\" r=\"4\" fill=\"#E0574F\"/>",
+ "shoes": "<ellipse cx=\"100\" cy=\"160\" rx=\"64\" ry=\"7\" fill=\"#000\" opacity=\".13\"/><path d=\"M40 138c0-20 10-40 26-44l20 18c14 10 40 12 62 18 10 3 14 10 12 20H44c-3 0-4-6-4-12z\" fill=\"#F4F1EA\"/><path d=\"M40 146h120v6a6 6 0 0 1-6 6H46a6 6 0 0 1-6-6z\" fill=\"#E06B4A\"/><path d=\"M86 112l10 8M96 108l10 10M76 104l8 8\" stroke=\"#8A8F99\" stroke-width=\"3\" stroke-linecap=\"round\"/>",
+ "blocks": "<ellipse cx=\"100\" cy=\"166\" rx=\"60\" ry=\"7\" fill=\"#000\" opacity=\".13\"/><rect x=\"44\" y=\"118\" width=\"44\" height=\"44\" rx=\"5\" fill=\"#E0574F\"/><rect x=\"90\" y=\"118\" width=\"44\" height=\"44\" rx=\"5\" fill=\"#4D8DC4\"/><rect x=\"66\" y=\"72\" width=\"44\" height=\"44\" rx=\"5\" fill=\"#F0BE47\"/><path d=\"M114 116l22-40 22 40z\" fill=\"#63AE86\"/><circle cx=\"88\" cy=\"94\" r=\"8\" fill=\"#fff\" opacity=\".6\"/>",
+ "headphones": "<ellipse cx=\"100\" cy=\"168\" rx=\"50\" ry=\"7\" fill=\"#000\" opacity=\".13\"/><path d=\"M56 120V104a44 44 0 0 1 88 0v16\" stroke=\"#2B2F38\" stroke-width=\"9\" fill=\"none\"/><rect x=\"42\" y=\"112\" width=\"28\" height=\"50\" rx=\"12\" fill=\"#2B2F38\"/><rect x=\"130\" y=\"112\" width=\"28\" height=\"50\" rx=\"12\" fill=\"#2B2F38\"/><rect x=\"48\" y=\"120\" width=\"10\" height=\"34\" rx=\"5\" fill=\"#C9A26B\"/><rect x=\"142\" y=\"120\" width=\"10\" height=\"34\" rx=\"5\" fill=\"#C9A26B\"/>",
+ "suitcase": "<ellipse cx=\"100\" cy=\"174\" rx=\"48\" ry=\"7\" fill=\"#000\" opacity=\".13\"/><path d=\"M84 58V42h32v16\" stroke=\"#3A3F48\" stroke-width=\"7\" fill=\"none\"/><rect x=\"58\" y=\"58\" width=\"84\" height=\"106\" rx=\"12\" fill=\"#E28A4B\"/><path d=\"M124 58h6a12 12 0 0 1 12 12v82a12 12 0 0 1-12 12h-6z\" fill=\"#CC7438\"/><path d=\"M76 74v74M94 74v74M112 74v74\" stroke=\"#C06B32\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"74\" cy=\"168\" r=\"6\" fill=\"#3A3F48\"/><circle cx=\"126\" cy=\"168\" r=\"6\" fill=\"#3A3F48\"/>",
+ "cooker": "<ellipse cx=\"100\" cy=\"166\" rx=\"56\" ry=\"7\" fill=\"#000\" opacity=\".13\"/><rect x=\"46\" y=\"76\" width=\"108\" height=\"86\" rx=\"22\" fill=\"#F6F4EF\"/><path d=\"M132 76a22 22 0 0 1 22 22v42a22 22 0 0 1-22 22z\" fill=\"#E2DED4\"/><path d=\"M52 92a22 22 0 0 1 22-20h52a22 22 0 0 1 22 20z\" fill=\"#C7463E\"/><rect x=\"82\" y=\"110\" width=\"36\" height=\"22\" rx=\"4\" fill=\"#2B2F38\"/><circle cx=\"100\" cy=\"146\" r=\"6\" fill=\"#C7463E\"/><rect x=\"90\" y=\"62\" width=\"20\" height=\"10\" rx=\"5\" fill=\"#8E949F\"/>"
+};
 
-const ART = {
-  chair: (
-    <>
-      {SHADOW(52)}
-      <path d="M82 108L70 164M118 108l12 56" stroke="#B98F58" strokeWidth="7" strokeLinecap="round" />
-      <path d="M76 108L60 164M124 108l16 56" stroke="#D2A970" strokeWidth="7" strokeLinecap="round" />
-      <path d="M68 140h64" stroke="#D2A970" strokeWidth="6" strokeLinecap="round" />
-      <rect x="74" y="48" width="52" height="54" rx="12" fill="#FBF8F2" />
-      <path d="M112 48h2a12 12 0 0 1 12 12v42h-14z" fill="#E9E3D6" />
-      <rect x="68" y="96" width="64" height="16" rx="7" fill="#F3EEE4" />
-      <rect x="58" y="82" width="84" height="11" rx="5" fill="#fff" />
-      <rect x="58" y="89" width="84" height="4" rx="2" fill="#DCD5C6" />
-    </>
-  ),
-  plant: (
-    <>
-      {SHADOW(40, 170)}
-      <path d="M76 120h48l-6 46H82z" fill="#C8744F" />
-      <rect x="72" y="112" width="56" height="12" rx="3" fill="#D98A63" />
-      <path d="M100 112C100 80 70 70 62 44c26 4 40 24 38 68z" fill="#4F9A6B" />
-      <path d="M100 112c0-36 28-44 40-66-28 2-44 26-40 66z" fill="#6DB488" />
-      <path d="M100 112c-4-30-2-50 2-74 10 22 8 48-2 74z" fill="#3E8459" />
-    </>
-  ),
-  book: (
-    <>
-      {SHADOW(64, 164)}
-      <rect x="46" y="140" width="108" height="20" rx="3" fill="#D8574F" />
-      <rect x="54" y="120" width="96" height="20" rx="3" fill="#F0BE47" />
-      <rect x="44" y="100" width="100" height="20" rx="3" fill="#4D8DC4" />
-      <rect x="58" y="80" width="88" height="20" rx="3" fill="#63AE86" />
-      <rect x="66" y="62" width="70" height="18" rx="3" fill="#8D6FC2" />
-    </>
-  ),
-} as const;
+export type ArtName = "chair" | "mug" | "monitor" | "book" | "air" | "lamp" | "bag" | "plant" | "keyboard" | "kettle" | "shoes" | "blocks" | "headphones" | "suitcase" | "cooker";
 
-export function Art({ name, bg }: { name: keyof typeof ART; bg: string }) {
+export function Art({ name, bg }: { name: ArtName; bg: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"
       style={{ display: "block" }}>
       <rect width="200" height="200" fill={bg} />
       <ellipse cx="90" cy="50" rx="140" ry="90" fill="#fff" opacity=".3" />
-      {ART[name]}
+      <g dangerouslySetInnerHTML={{ __html: ART[name] }} />
     </svg>
   );
 }

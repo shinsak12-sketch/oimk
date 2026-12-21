@@ -162,3 +162,35 @@ input[type="radio"]:focus-visible, input[type="checkbox"]:focus-visible { outlin
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* 고르는 칸 */
+.ch, .on { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.18s var(--ease); }
+.ch { padding: 10px 15px; border: 1px solid var(--line-strong); background: #fff; }
+.on { padding: 10px 15px; border: 1px solid var(--green); background: var(--green); color: #fff; font-weight: 500; }
+.ch:active, .on:active { transform: scale(0.96); }
+.opt { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line-strong); font-size: 15px; cursor: pointer; transition: border-color 0.18s, background 0.18s; }
+.opt:has(input:checked) { border-color: var(--green); box-shadow: inset 0 0 0 0.5px var(--green); background: #fbfdfb; }
+.hr { border-top: 1px solid var(--green); }
+.hl { border-top: 1px solid var(--line); }
+.seg { display: flex; gap: 22px; padding: 4px 20px 0; font-size: 15px; color: var(--sub); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.seg::-webkit-scrollbar { display: none; }
+.seg button { padding-bottom: 10px; white-space: nowrap; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.seg button[aria-selected="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--green); }
+.snap { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.snap::-webkit-scrollbar { display: none; }
+.snap > * { scroll-snap-align: start; flex: none; }
+.card { transition: transform 0.25s var(--ease); }
+.card:active { transform: scale(0.98); }
+.dark { background: var(--green); color: #fff; }
+.dark .mu { color: rgba(255, 255, 255, 0.78); }
+.dark .btn { background: #fff; color: var(--green); }
+.dark .bar { background: var(--green); border-top-color: rgba(255, 255, 255, 0.4); }
+.fade { animation: fade 0.8s both; }
+.line-in { transform-origin: left; animation: line 0.9s var(--ease) both; }
+.pop { animation: pop 0.45s var(--ease) both; }
+.gr { animation: grow 1s 0.3s var(--ease) both; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes line { from { transform: scaleX(0); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.9); } }
+.heart-on { color: var(--red); }
+.heart-on svg { fill: var(--red); animation: pop 0.35s var(--ease); }
