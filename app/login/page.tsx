@@ -29,19 +29,11 @@ export default function LoginPage() {
   return (
     <>
       <main className="col grow" style={{ padding: "64px 24px 0", gap: 26 }}>
-        <div className="u col" style={{ gap: 10 }}>
-          <span className="lb">오이마켓</span>
-          <h1 className="sf" style={{ fontSize: 60, lineHeight: 1.12 }}>
-            오늘의
-            <br />
-            이웃
-          </h1>
-          <p style={{ fontWeight: 300, lineHeight: 1.7 }}>
-            쓰지 않는 물건을 동료에게.
-            <br />
-            팔지 않고, 건넵니다.
-          </p>
-        </div>
+        <h1 className="u sf" style={{ fontSize: 60, lineHeight: 1.12 }}>
+          오이
+          <br />
+          마켓
+        </h1>
         <div className="u rw" style={{ gap: 8 }} aria-hidden="true">
           <span style={{ flex: 1, height: 96 }}><Art name="chair" bg="#E5DED2" /></span>
           <span style={{ flex: 1, height: 96 }}><Art name="plant" bg="#E7ECE4" /></span>
