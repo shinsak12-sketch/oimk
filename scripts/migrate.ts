@@ -5,7 +5,11 @@ import { Client } from "pg";
 
 async function main() {
   const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL 이 없습니다");
+  if (!url) {
+    // 배포 환경에 DB가 아직 연결되지 않았으면 건너뜀(--optional)
+    if (process.argv.includes("--optional")) return console.log("DATABASE_URL 이 없어 건너뜀");
+    throw new Error("DATABASE_URL 이 없습니다");
+  }
   const client = new Client({ connectionString: url });
   await client.connect();
   await client.query(
