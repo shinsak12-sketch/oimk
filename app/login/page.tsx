@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Art } from "@/components/Art";
-import { api, ApiFailure } from "@/lib/client";
+import { api, ApiFailure, type Meta } from "@/lib/client";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -11,6 +11,11 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [demo, setDemo] = useState(false);
+
+  useEffect(() => {
+    api<Meta>("/meta").then((m) => setDemo(Boolean(m.demo))).catch(() => {});
+  }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -54,7 +59,10 @@ export default function LoginPage() {
               onChange={(e) => setPassword(e.target.value)} />
           </div>
           <p role="alert" className="red" style={{ fontSize: 13, minHeight: 20 }}>{error}</p>
-          <button className="btn" style={{ flex: "none" }} disabled={busy || !email || !password}>
+          {demo && (
+            <p className="note" style={{ fontSize: 13 }}>시험 기간입니다. 입력 없이 들어가기를 누르면 됩니다.</p>
+          )}
+          <button className="btn" style={{ flex: "none" }} disabled={busy || (!demo && (!email || !password))}>
             {busy ? <span className="spin" aria-label="확인하는 중" /> : "들어가기"}
           </button>
           <div className="rw" style={{ justifyContent: "space-between", fontSize: 14 }}>

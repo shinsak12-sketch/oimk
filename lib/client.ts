@@ -52,4 +52,5 @@ export type Meta = {
   categories: { id: number; name: string; caution: string | null }[];
   emailDomains: string[];
   consentVersion: string;
+  demo?: boolean;
 };
